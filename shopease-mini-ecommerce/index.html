@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ShopEase mini e-commerce demo with an interactive shopping cart.">
+  <title>ShopEase | Mini Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#"><span class="brand-mark">S</span> ShopEase</a>
+    <nav aria-label="Main navigation">
+      <a href="#products">Shop</a>
+      <a href="#about">About</a>
+    </nav>
+    <button class="cart-button" id="openCart" aria-label="Open shopping cart">
+      <span>Cart</span><span class="cart-icon">🛒</span><span class="cart-count" id="cartCount">0</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">THE EVERYDAY EDIT</span>
+        <h1>Good finds.<br><span>Great prices.</span></h1>
+        <p>Discover useful everyday essentials, thoughtfully picked for your lifestyle.</p>
+        <a class="primary-link" href="#products">Explore products <span>↗</span></a>
+      </div>
+      <div class="hero-art" aria-label="Shopping collection illustration">
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+        <div class="art-card card-back">✦<br><small>GOOD<br>CHOICES</small></div>
+        <div class="art-bag">S<span>✳</span></div>
+        <div class="art-sticker">CURATED<br>FOR YOU</div>
+      </div>
+    </section>
+
+    <section class="shop-section" id="products">
+      <div class="section-heading">
+        <div><span class="eyebrow">OUR COLLECTION</span><h2>Popular picks</h2></div>
+        <p>Simple things. Better everyday.</p>
+      </div>
+      <div class="category-row">
+        <button class="category active" data-category="All">All items</button>
+        <button class="category" data-category="Tech">Tech</button>
+        <button class="category" data-category="Lifestyle">Lifestyle</button>
+        <button class="category" data-category="Accessories">Accessories</button>
+      </div>
+      <div class="product-grid" id="productGrid" aria-live="polite"></div>
+    </section>
+
+    <section class="about-strip" id="about">
+      <div class="about-icon">✦</div>
+      <div><h3>A little store for good everyday things.</h3><p>This is a demo storefront built with HTML, CSS and JavaScript. Checkout is a preview only—no real payments are processed.</p></div>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#"><span class="brand-mark">S</span> ShopEase</a><span>Made as a mini e-commerce project · 2026</span></footer>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart" aria-hidden="true">
+    <div class="drawer-header"><div><span class="eyebrow">YOUR BAG</span><h2>Shopping cart</h2></div><button class="icon-button" id="closeCart" aria-label="Close cart">✕</button></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="subtotal"><span>Subtotal</span><strong id="cartTotal">₹0</strong></div>
+      <p class="shipping-note">Shipping and taxes calculated at checkout.</p>
+      <button class="checkout-button" id="checkoutButton">Review checkout <span>→</span></button>
+      <button class="continue-button" id="continueShopping">Continue shopping</button>
+    </div>
+  </aside>
+
+  <div class="modal-wrap" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="checkout-modal">
+      <button class="icon-button modal-close" id="closeModal" aria-label="Close checkout">✕</button>
+      <div class="success-mark">✓</div>
+      <span class="eyebrow">ORDER PREVIEW</span>
+      <h2 id="modalTitle">Looking good!</h2>
+      <p class="modal-intro">Here is a preview of your order. This demo does not collect payment or place a real order.</p>
+      <div id="checkoutSummary" class="checkout-summary"></div>
+      <div class="modal-total"><span>Estimated total</span><strong id="checkoutTotal">₹0</strong></div>
+      <button class="checkout-button" id="finishCheckout">Got it</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
